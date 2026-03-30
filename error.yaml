@@ -1,0 +1,35 @@
+*** FATAL CONFIG FILE ERROR (Redis 7.2.13) ***
+Reading the configuration file, at line 2
+>>> 'sentinel monitor mymaster redis-master 6379 2'
+Can't resolve instance hostname.
+1:X 30 Mar 2026 16:35:35.364 # Failed to resolve hostname 'redis-master'
+1:X 30 Mar 2026 16:35:36.042 # Failed to resolve hostname 'redis-master'
+
+*** FATAL CONFIG FILE ERROR (Redis 7.2.13) ***
+Reading the configuration file, at line 2
+>>> 'sentinel monitor mymaster redis-master 6379 2'
+Can't resolve instance hostname.
+1:X 30 Mar 2026 16:35:37.064 # Failed to resolve hostname 'redis-master'
+
+*** FATAL CONFIG FILE ERROR (Redis 7.2.13) ***
+Reading the configuration file, at line 2
+>>> 'sentinel monitor mymaster redis-master 6379 2'
+Can't resolve instance hostname.
+
+*** FATAL CONFIG FILE ERROR (Redis 7.2.13) ***
+1:X 30 Mar 2026 16:35:38.864 # Failed to resolve hostname 'redis-master'
+Reading the configuration file, at line 2
+>>> 'sentinel monitor mymaster redis-master 6379 2'
+Can't resolve instance hostname.
+1:X 30 Mar 2026 16:35:42.257 # Failed to resolve hostname 'redis-master'
+
+*** FATAL CONFIG FILE ERROR (Redis 7.2.13) ***
+Reading the configuration file, at line 2
+>>> 'sentinel monitor mymaster redis-master 6379 2'
+Can't resolve instance hostname.
+
+*** FATAL CONFIG FILE ERROR (Redis 7.2.13) ***
+Reading the configuration file, at line 2
+>>> 'sentinel monitor mymaster redis-master 6379 2'
+Can't resolve instance hostname.
+1:X 30 Mar 2026 16:35:48.885 # Failed to resolve hostname 'redis-master'
