@@ -1,0 +1,74 @@
+version: "3.9"
+
+services:
+  redis-master:
+    image: redis/redis-stack:latest
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data/master:/data
+      - ./redis-master.conf:/usr/local/etc/redis/redis.conf
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    networks:
+      - redisnet
+
+  redis-replica:
+    image: redis/redis-stack:latest
+    restart: always
+    depends_on:
+      - redis-master
+    ports:
+      - "6380:6379"
+    volumes:
+      - ./data/replica:/data
+      - ./redis-replica.conf:/usr/local/etc/redis/redis.conf
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    networks:
+      - redisnet
+
+  sentinel1:
+    image: redis:7.2
+    restart: always
+    depends_on:
+      - redis-master
+      - redis-replica
+    ports:
+      - "26379:26379"
+    volumes:
+      - ./sentinel.conf:/usr/local/etc/redis/sentinel.conf
+    command: ["redis-server", "/usr/local/etc/redis/sentinel.conf", "--sentinel"]
+    networks:
+      - redisnet
+
+  sentinel2:
+    image: redis:7.2
+    restart: always
+    depends_on:
+      - redis-master
+      - redis-replica
+    ports:
+      - "26380:26379"
+    volumes:
+      - ./sentinel.conf:/usr/local/etc/redis/sentinel.conf
+    command: ["redis-server", "/usr/local/etc/redis/sentinel.conf", "--sentinel"]
+    networks:
+      - redisnet
+
+  sentinel3:
+    image: redis:7.2
+    restart: always
+    depends_on:
+      - redis-master
+      - redis-replica
+    ports:
+      - "26381:26379"
+    volumes:
+      - ./sentinel.conf:/usr/local/etc/redis/sentinel.conf
+    command: ["redis-server", "/usr/local/etc/redis/sentinel.conf", "--sentinel"]
+    networks:
+      - redisnet
+
+networks:
+  redisnet:
+    driver: bridge
